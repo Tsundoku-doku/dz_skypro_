@@ -47,7 +47,7 @@ def test_filter_by_state_various_states(operations_list, state, expected_ids):
     assert [op["id"] for op in result] == expected_ids
 
 
-#Сортировка по убыванию и возрастанию
+# Сортировка по убыванию и возрастанию
 def test_sort_by_date_descending(operations_with_dates):
     result = sort_by_date(operations_with_dates)
     dates = [op["date"] for op in result]

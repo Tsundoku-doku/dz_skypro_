@@ -1,5 +1,6 @@
 import pytest
 
+
 # Для номера карты
 @pytest.fixture
 def card_number_without_spaces():
@@ -9,6 +10,7 @@ def card_number_without_spaces():
 @pytest.fixture
 def card_number_with_spaces():
     return "1234 5678 9123 4567"
+
 
 @pytest.fixture
 def expected_card_mask():
@@ -30,9 +32,10 @@ def account_number_without_spaces():
 def account_number_with_spaces():
     return "1234 5678 9012 3456 7890"
 
+
 @pytest.fixture
 def expected_mask_account():
-    return ("**7890")
+    return "**7890"
 
 
 # Для mask_account_card
@@ -55,6 +58,7 @@ def date_with_time():
 @pytest.fixture
 def date_without_time():
     return "2026-03-15"
+
 
 @pytest.fixture
 def expected_date():

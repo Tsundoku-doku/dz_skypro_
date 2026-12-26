@@ -1,5 +1,6 @@
 from src.masks import get_mask_account, get_mask_card_number
 
+
 def mask_account_card(account_info: str) -> str:
     """Обрабатывает информацию о карте или счёте и возвращает строку с замаскированным номером"""
     # Разбиваем на части
@@ -45,9 +46,6 @@ def get_date(date: str) -> str:
 # Если частей не 3, то дата не корректная
     if len(parts) != 3:
         return "error"
-
-
-
     year = parts[0]
     month = parts[1]
     day = parts[2]
