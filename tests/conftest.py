@@ -32,4 +32,15 @@ def account_number_with_spaces():
 
 @pytest.fixture
 def expected_mask_account():
-    return "**7890"
+    return ("**7890")
+
+
+#Для mask_account_card
+@pytest.fixture
+def card_info():
+    return "Visa Platinum 1234567890123456"
+
+
+@pytest.fixture
+def account_info():
+    return "Счет 12345678901234567890"
