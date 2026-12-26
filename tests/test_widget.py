@@ -30,3 +30,19 @@ def test_recognize_account(account_info):
 ])
 def test_varios_tipe(account_info, expected):
     assert mask_account_card(account_info) == expected
+
+
+#Некорректные данные и ошибки
+@pytest.mark.parametrize("bad_input",[
+    "",
+    "  ",
+    "Visa",
+    "1234567890123456",
+    "Visa 12345",
+    "Visa 123456789012345"
+    "Visa 1234567890123456789012",
+    "Visa dfpdorjfnvur"
+])
+def test_mask_account_card_invalid_input(bad_input):
+    result = mask_account_card(bad_input)
+    assert isinstance(result, str)
