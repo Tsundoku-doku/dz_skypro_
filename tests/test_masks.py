@@ -1,7 +1,8 @@
 import pytest
 
-from src.masks import get_mask_card_number
+from src.masks import get_mask_card_number, get_mask_account
 
+""" Проверка работы функции маскировки номера карты"""
 #Правильность маскировки карты без пробелов
 def test_mask_card_number_without_spaces(card_number_without_spaces, expected_card_mask):
     assert get_mask_card_number(card_number_without_spaces) == expected_card_mask
@@ -29,3 +30,14 @@ def test_mask_card_number_format_and_length(card_number, expected):
 #Пустая срока
 def test_mask_card_number_empty_string(empty_string):
     assert get_mask_card_number(empty_string) == "error"
+
+
+    """Проверка функции маскировки номера счета"""
+#Правильность маскировки счета без пробелов
+def test_account_number_without_spaces(account_number_without_spaces, expected_mask_account):
+    assert get_mask_account(account_number_without_spaces) == expected_mask_account
+
+
+#Правильность маскировки счета с пробелами
+def test_account_number_with_spaces(account_number_with_spaces, expected_mask_account):
+    assert get_mask_account(account_number_with_spaces) == expected_mask_account
