@@ -13,3 +13,8 @@ def card_number_with_spaces():
 @pytest.fixture
 def expected_card_mask():
     return "1234 56** **** 4567"
+
+
+@pytest.fixture
+def empty_string():
+    return ""
