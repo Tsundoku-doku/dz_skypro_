@@ -44,3 +44,18 @@ def card_info():
 @pytest.fixture
 def account_info():
     return "Счет 12345678901234567890"
+
+
+#Для даты
+@pytest.fixture
+def date_with_time():
+    return "2026-03-15T10:30:00"
+
+
+@pytest.fixture
+def date_without_time():
+    return "2026-03-15"
+
+@pytest.fixture
+def expected_date():
+    return "15.03.2026"

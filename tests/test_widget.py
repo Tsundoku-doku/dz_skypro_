@@ -1,8 +1,8 @@
 import pytest
 
-from src.widget import mask_account_card
+from src.widget import mask_account_card, get_date
 
-
+"""Тестиование mask_account_card"""
 #Распознование типов маскировки
 def test_recognize_card(card_info):
     assert mask_account_card(card_info) == "Visa Platinum 1234 56** **** 3456"
@@ -45,4 +45,48 @@ def test_varios_tipe(account_info, expected):
 ])
 def test_mask_account_card_invalid_input(bad_input):
     result = mask_account_card(bad_input)
+    assert isinstance(result, str)
+
+
+    """Тестирование функции даты"""
+#Преобразование даты
+def test_get_date_with_time(date_with_time, expected_date):
+    assert get_date(date_with_time) == expected_date
+
+def test_get_date_without_time(date_without_time, expected_date):
+    assert get_date(date_without_time) == expected_date
+
+
+#Разные форматы
+@pytest.mark.parametrize(
+    "date_input, expected",
+    [
+        ("2024-03-15T10:30:00", "15.03.2024"),
+        ("2024-03-15T00:00:00", "15.03.2024"),
+        ("2024-03-15T23:59:59", "15.03.2024"),
+        ("2024-01-01T00:00:00", "01.01.2024"),
+        ("2024-12-31T23:59:59", "31.12.2024"),
+        ("2024-02-29T12:00:00", "29.02.2024"),
+        ("2024-3-5T10:30:00", "5.3.2024"),
+        ("2024-03-15T10:30:00.123456", "15.03.2024"),
+        ("2024-03-15T10:30:00+03:00", "15.03.2024"),
+        ("2024-03-15T10:30:00Z", "15.03.2024"),
+        ("2024-03-15T10:30", "15.03.2024"),
+    ],
+)
+def test_get_date_various_formats(date_input, expected):
+    assert get_date(date_input) == expected
+
+
+#Дата не введена
+@pytest.mark.parametrize(
+    "no_date_input",
+    [
+        "",
+        "   ",
+        "T10:30:00",
+    ]
+)
+def test_get_date_no_date(no_date_input):
+    result = get_date(no_date_input)
     assert isinstance(result, str)
