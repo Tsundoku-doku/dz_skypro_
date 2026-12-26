@@ -41,3 +41,16 @@ def test_account_number_without_spaces(account_number_without_spaces, expected_m
 #Правильность маскировки счета с пробелами
 def test_account_number_with_spaces(account_number_with_spaces, expected_mask_account):
     assert get_mask_account(account_number_with_spaces) == expected_mask_account
+
+
+#Различные форматы ввода данных: пробел в конце, пробел в начале, двойной пробел, неподходящая длина
+@pytest.mark.parametrize("account_number, expected",[
+    (" 1234567890123456", "**3456"),
+    ("1234567890123456 ", "**3456"),
+    ("1234  5678  9012", "**9012"),
+    ("12345", "**2345"),
+    ("1234","error"),
+    ("123","error")
+])
+def test_mask_account_format_and_lenght(account_number, expected):
+    assert get_mask_account(account_number) == expected
