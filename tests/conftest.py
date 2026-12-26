@@ -2,12 +2,12 @@ import pytest
 
 
 @pytest.fixture
-def card_number_without_space():
+def card_number_without_spaces():
     return "1234567891234567"
 
 
 @pytest.fixture
-def card_number_with_space():
+def card_number_with_spaces():
     return "1234 5678 9123 4567"
 
 @pytest.fixture
