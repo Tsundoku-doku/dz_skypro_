@@ -1,6 +1,6 @@
 import pytest
 
-
+#Для номера карты
 @pytest.fixture
 def card_number_without_spaces():
     return "1234567891234567"
@@ -18,3 +18,18 @@ def expected_card_mask():
 @pytest.fixture
 def empty_string():
     return ""
+
+
+#Для номера счета
+@pytest.fixture
+def account_number_without_spaces():
+    return "12345678901234567890"
+
+
+@pytest.fixture
+def account_number_with_spaces():
+    return "1234 5678 9012 3456 7890"
+
+@pytest.fixture
+def expected_mask_account():
+    return "**7890"
