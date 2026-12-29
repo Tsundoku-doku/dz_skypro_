@@ -1,13 +1,27 @@
-from masks import get_mask_account, get_mask_card_number
+from src.masks import get_mask_account, get_mask_card_number
+
 
 def mask_account_card(account_info: str) -> str:
     """Обрабатывает информацию о карте или счёте и возвращает строку с замаскированным номером"""
     # Разбиваем на части
     parts = account_info.split()
+    if not parts:
+        return "error"
 
     # Определяем, где название, где номер
-    number = parts[-1]
-    name = " ".join(parts[:-1])
+    name_parts = []
+    number_parts = []
+    seen_digit = False
+
+    for part in parts:
+        if not seen_digit and not part.isdigit():
+            name_parts.append(part)
+        else:
+            seen_digit = True
+            number_parts.append(part)
+
+    name = " ".join(name_parts)
+    number = "".join(number_parts)
 
     # Если в номере 20 цифр - счет, 16 - карта, остальное - ошибка
     if len(number) == 20:
@@ -29,6 +43,9 @@ def get_date(date: str) -> str:
 
     # Разбиваем по дефису на части
     parts = date_part.split("-")
+# Если частей не 3, то дата не корректная
+    if len(parts) != 3:
+        return "error"
     year = parts[0]
     month = parts[1]
     day = parts[2]
