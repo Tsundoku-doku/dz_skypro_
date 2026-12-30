@@ -1,6 +1,6 @@
 import pytest
 
-from src.generatos import filter_by_currency
+from src.generatos import filter_by_currency, transaction_descriptions
 
 
 def test_filter_by_currency_returns_iterator(transactions_for_currency):
@@ -45,10 +45,40 @@ def test_filter_by_currency_filters_rub(transactions_for_currency):
         assert result == []
 
     def test_filter_by_currency_next(transactions_for_currency):
-        """Dыдаёт по одной транзакции."""
+        """Выдаёт по одной транзакции"""
         gen = filter_by_currency(transactions_for_currency, "USD")
         assert next(gen)["id"] == 1
         assert next(gen)["id"] == 3
         assert next(gen)["id"] == 5
 
 
+def test_transaction_descriptions_returns_iterator(transactions_with_descriptions):
+    """Функция возвращает итератор"""
+    result = transaction_descriptions(transactions_with_descriptions)
+    assert hasattr(result, "__next__")
+
+
+def test_transaction_descriptions_all(transactions_with_descriptions):
+    """Выдаёт описания всех транзакций по порядку"""
+    result = list(transaction_descriptions(transactions_with_descriptions))
+    assert result == [
+        "Перевод организации",
+        "Перевод со счета на счет",
+        "Перевод с карты на карту",
+    ]
+
+
+def test_transaction_descriptions_next(transactions_with_descriptions):
+    gen = transaction_descriptions(transactions_with_descriptions)
+    assert next(gen) == "Перевод организации"
+    assert next(gen) == "Перевод со счета на счет"
+
+    @pytest.mark.parametrize("count", [0, 1, 2, 3])
+    def test_transaction_descriptions_various_counts(transactions_with_descriptions, count):
+        """Работает с разным количеством транзакций"""
+        result = list(transaction_descriptions(transactions_with_descriptions[:count]))
+        assert len(result) == count
+
+    def test_transaction_descriptions_empty_list():
+        """Пустой результат"""
+        assert list(transaction_descriptions([])) == []

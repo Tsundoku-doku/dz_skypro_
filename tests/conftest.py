@@ -122,3 +122,11 @@ def transactions_for_currency():
         {"id": 5, "operationAmount": {"currency": {"code": "USD"}}},
     ]
 
+
+@pytest.fixture
+def transactions_with_descriptions():
+    return [
+        {"description": "Перевод организации"},
+        {"description": "Перевод со счета на счет"},
+        {"description": "Перевод с карты на карту"},
+    ]
