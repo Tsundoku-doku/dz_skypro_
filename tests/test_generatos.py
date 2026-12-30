@@ -1,6 +1,6 @@
 import pytest
 
-from src.generatos import filter_by_currency, transaction_descriptions
+from src.generatos import filter_by_currency, transaction_descriptions, card_number_generator
 
 
 def test_filter_by_currency_returns_iterator(transactions_for_currency):
@@ -82,3 +82,68 @@ def test_transaction_descriptions_next(transactions_with_descriptions):
     def test_transaction_descriptions_empty_list():
         """Пустой результат"""
         assert list(transaction_descriptions([])) == []
+
+
+def test_card_number_generator_returns_iterator():
+    """Функция возвращает итератор"""
+    result = card_number_generator(1, 5)
+    assert hasattr(result, "__next__")
+
+
+def test_card_number_generator_first_five():
+    """Первые пять номеров в нужном формате"""
+    result = list(card_number_generator(1, 5))
+    assert result == [
+        "0000 0000 0000 0001",
+        "0000 0000 0000 0002",
+        "0000 0000 0000 0003",
+        "0000 0000 0000 0004",
+        "0000 0000 0000 0005",
+    ]
+
+
+@pytest.mark.parametrize("start, end, expected", [
+    (1, 1, ["0000 0000 0000 0001"]),
+    (2, 3, ["0000 0000 0000 0002", "0000 0000 0000 0003"]),
+    (9999, 10000, ["0000 0000 0000 9999", "0000 0000 0001 0000"]),
+    (9999999999999998, 9999999999999999,
+     ["9999 9999 9999 9998", "9999 9999 9999 9999"]),
+])
+def test_card_number_generator_various_ranges(start, end, expected):
+    """Корректность номеров и форматирования"""
+    result = list(card_number_generator(start, end))
+    assert result == expected
+
+
+def test_card_number_generator_max_value():
+    """Максимальный номер"""
+    result = list(card_number_generator(9999999999999999, 9999999999999999))
+    assert result == ["9999 9999 9999 9999"]
+
+
+def test_card_number_generator_empty_range():
+    assert list(card_number_generator(5, 1)) == []
+
+
+def test_card_number_generator_format():
+    """Все номера имеют нужный формат"""
+    result = list(card_number_generator(1, 10))
+    for card in result:
+        assert len(card) == 19
+        parts = card.split(" ")
+        assert len(parts) == 4
+        assert all(len(p) == 4 and p.isdigit() for p in parts)
+
+
+def test_card_number_generator_next():
+    gen = card_number_generator(1, 3)
+    assert next(gen) == "0000 0000 0000 0001"
+    assert next(gen) == "0000 0000 0000 0002"
+    assert next(gen) == "0000 0000 0000 0003"
+
+
+def test_card_number_generator_stops():
+    gen = card_number_generator(1, 2)
+    list(gen)
+    with pytest.raises(StopIteration):
+        next(gen)
