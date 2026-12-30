@@ -43,7 +43,7 @@ def get_date(date: str) -> str:
 
     # Разбиваем по дефису на части
     parts = date_part.split("-")
-# Если частей не 3, то дата не корректная
+    # Если частей не 3, то дата не корректная
     if len(parts) != 3:
         return "error"
     year = parts[0]

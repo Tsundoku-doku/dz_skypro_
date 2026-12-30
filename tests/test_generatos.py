@@ -1,6 +1,6 @@
 import pytest
 
-from src.generatos import filter_by_currency, transaction_descriptions, card_number_generator
+from src.generatos import card_number_generator, filter_by_currency, transaction_descriptions
 
 
 def test_filter_by_currency_returns_iterator(transactions_for_currency):
@@ -20,16 +20,17 @@ def test_filter_by_currency_filters_rub(transactions_for_currency):
     result = list(filter_by_currency(transactions_for_currency, "RUB"))
     assert [t["id"] for t in result] == [2]
 
-    @pytest.mark.parametrize("currency, expected_ids", [
-        ("USD", [1, 3, 5]),
-        ("RUB", [2]),
-        ("EUR", [4]),
-        ("GBP", []),
-        ("", []),
-    ])
-    def test_filter_by_currency_various_currencies(
-            transactions_for_currency, currency, expected_ids
-    ):
+    @pytest.mark.parametrize(
+        "currency, expected_ids",
+        [
+            ("USD", [1, 3, 5]),
+            ("RUB", [2]),
+            ("EUR", [4]),
+            ("GBP", []),
+            ("", []),
+        ],
+    )
+    def test_filter_by_currency_various_currencies(transactions_for_currency, currency, expected_ids):
         """Фильтрация для разных валют"""
         result = list(filter_by_currency(transactions_for_currency, currency))
         assert [t["id"] for t in result] == expected_ids
@@ -102,13 +103,15 @@ def test_card_number_generator_first_five():
     ]
 
 
-@pytest.mark.parametrize("start, end, expected", [
-    (1, 1, ["0000 0000 0000 0001"]),
-    (2, 3, ["0000 0000 0000 0002", "0000 0000 0000 0003"]),
-    (9999, 10000, ["0000 0000 0000 9999", "0000 0000 0001 0000"]),
-    (9999999999999998, 9999999999999999,
-     ["9999 9999 9999 9998", "9999 9999 9999 9999"]),
-])
+@pytest.mark.parametrize(
+    "start, end, expected",
+    [
+        (1, 1, ["0000 0000 0000 0001"]),
+        (2, 3, ["0000 0000 0000 0002", "0000 0000 0000 0003"]),
+        (9999, 10000, ["0000 0000 0000 9999", "0000 0000 0001 0000"]),
+        (9999999999999998, 9999999999999999, ["9999 9999 9999 9998", "9999 9999 9999 9999"]),
+    ],
+)
 def test_card_number_generator_various_ranges(start, end, expected):
     """Корректность номеров и форматирования"""
     result = list(card_number_generator(start, end))
