@@ -109,3 +109,24 @@ def operations_with_same_dates():
         {"id": 2, "date": "2024-03-15T10:30:00"},
         {"id": 3, "date": "2024-03-15T10:30:00"},
     ]
+
+
+@pytest.fixture
+def transactions_for_currency():
+    """Транзакции с разными валютами."""
+    return [
+        {"id": 1, "operationAmount": {"currency": {"code": "USD"}}},
+        {"id": 2, "operationAmount": {"currency": {"code": "RUB"}}},
+        {"id": 3, "operationAmount": {"currency": {"code": "USD"}}},
+        {"id": 4, "operationAmount": {"currency": {"code": "EUR"}}},
+        {"id": 5, "operationAmount": {"currency": {"code": "USD"}}},
+    ]
+
+
+@pytest.fixture
+def transactions_with_descriptions():
+    return [
+        {"description": "Перевод организации"},
+        {"description": "Перевод со счета на счет"},
+        {"description": "Перевод с карты на карту"},
+    ]
